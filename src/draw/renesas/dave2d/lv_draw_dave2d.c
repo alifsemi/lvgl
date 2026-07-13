@@ -29,7 +29,7 @@
 
 static void execute_drawing(lv_draw_dave2d_unit_t * u);
 
-#if defined(RENESAS_CORTEX_M85)
+#if defined(ARM_CORTEX_M55_M85) || defined(RENESAS_CORTEX_M85)
     #if (BSP_CFG_DCACHE_ENABLED)
         static void _dave2d_buf_invalidate_cache_cb(const lv_draw_buf_t * draw_buf, const lv_area_t * area);
     #endif
@@ -112,7 +112,7 @@ void lv_draw_dave2d_init(void)
 static void lv_draw_buf_dave2d_init_handlers(void)
 {
 
-#if defined(RENESAS_CORTEX_M85)
+#if defined(ARM_CORTEX_M55_M85) || defined(RENESAS_CORTEX_M85)
 #if (BSP_CFG_DCACHE_ENABLED)
     lv_draw_buf_handlers_t * handlers = lv_draw_buf_get_handlers();
     handlers->invalidate_cache_cb = _dave2d_buf_invalidate_cache_cb;
@@ -120,7 +120,7 @@ static void lv_draw_buf_dave2d_init_handlers(void)
 #endif
 }
 
-#if defined(RENESAS_CORTEX_M85)
+#if defined(ARM_CORTEX_M55_M85) || defined(RENESAS_CORTEX_M85)
 #if (BSP_CFG_DCACHE_ENABLED)
 static void _dave2d_buf_invalidate_cache_cb(const lv_draw_buf_t * draw_buf, const lv_area_t * area)
 {
@@ -449,7 +449,7 @@ static void execute_drawing(lv_draw_dave2d_unit_t * u)
     /*Render the draw task*/
     lv_draw_task_t * t = u->task_act;
 
-#if defined(RENESAS_CORTEX_M85)
+#if defined(ARM_CORTEX_M55_M85) || defined(RENESAS_CORTEX_M85)
 #if (BSP_CFG_DCACHE_ENABLED)
     lv_layer_t * layer = u->base_unit.target_layer;
     lv_area_t clipped_area;
